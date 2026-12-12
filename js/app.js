@@ -49,7 +49,17 @@
     const map = new Map();
     root.querySelectorAll("[data-morph]").forEach(el => {
       const key = el.dataset.morph;
-      if (!map.has(key)) map.set(key, el.getBoundingClientRect());
+      if (!map.has(key)) map.set(key, []);
+      const style = getComputedStyle(el);
+      map.get(key).push({
+        rect: el.getBoundingClientRect(),
+        backgroundColor: style.backgroundColor,
+        color: style.color,
+        borderColor: style.borderColor,
+        borderRadius: style.borderRadius,
+        boxShadow: style.boxShadow,
+        opacity: style.opacity
+      });
     });
     return map;
   }
@@ -79,36 +89,80 @@
     }
 
     const direction = target > oldIndex ? 1 : -1;
-    if (oldSlide) {
-      const oldFade = oldSlide.animate(
-        [{opacity:1, transform:"translateX(0px)"},{opacity:0.18,transform:`translateX(${-direction * 24}px)`}],
-        {duration:DURATION, easing:"ease-out", fill:"forwards"}
-      );
-      activeAnimations.push(oldFade);
-    }
+    const matchedOld = new Set();
+    const matchedNew = new Set();
 
-    newSlide.animate(
-      [{opacity:0.55,transform:`translateX(${direction * 20}px)`},{opacity:1,transform:"translateX(0px)"}],
-      {duration:DURATION, easing:"cubic-bezier(.22,1,.36,1)", fill:"both"}
-    );
-
+    // 같은 data-morph 이름과 순번을 가진 개체끼리 실제 위치·크기·색·모서리를 보간한다.
     newSlide.querySelectorAll("[data-morph]").forEach(el => {
       const key = el.dataset.morph;
-      const from = oldRects.get(key);
-      const to = newRects.get(key);
+      const newGroup = newRects.get(key) || [];
+      const oldGroup = oldRects.get(key) || [];
+      const index = Array.from(newSlide.querySelectorAll("[data-morph]"))
+        .filter(node => node.dataset.morph === key).indexOf(el);
+      const from = oldGroup[index];
+      const to = newGroup[index];
       if (!from || !to) return;
+      const a = from.rect, b = to.rect;
       const stageScale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-      const dx = (from.left - to.left) / stageScale;
-      const dy = (from.top - to.top) / stageScale;
-      const sx = Math.max(.55, Math.min(1.8, from.width / Math.max(1,to.width)));
-      const sy = Math.max(.55, Math.min(1.8, from.height / Math.max(1,to.height)));
+      const dx = (a.left - b.left) / stageScale;
+      const dy = (a.top - b.top) / stageScale;
+      const sx = Math.max(.35, Math.min(2.5, a.width / Math.max(1,b.width)));
+      const sy = Math.max(.35, Math.min(2.5, a.height / Math.max(1,b.height)));
       const anim = el.animate([
-        {transformOrigin:"top left", transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`, opacity:.82},
-        {transformOrigin:"top left", transform:"translate(0,0) scale(1,1)", opacity:1}
-      ], {duration:DURATION, easing:"cubic-bezier(.22,1,.36,1)", fill:"both"});
+        {
+          transformOrigin:"top left",
+          transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`,
+          backgroundColor:from.backgroundColor,
+          color:from.color,
+          borderColor:from.borderColor,
+          borderRadius:from.borderRadius,
+          boxShadow:from.boxShadow,
+          opacity:Math.max(.25,Number(from.opacity))
+        },
+        {
+          transformOrigin:"top left",
+          transform:"translate(0,0) scale(1,1)",
+          backgroundColor:to.backgroundColor,
+          color:to.color,
+          borderColor:to.borderColor,
+          borderRadius:to.borderRadius,
+          boxShadow:to.boxShadow,
+          opacity:1
+        }
+      ], {duration:DURATION,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"});
       el.classList.add("morphing");
+      matchedNew.add(el);
       activeAnimations.push(anim);
-      anim.onfinish = () => el.classList.remove("morphing");
+      anim.onfinish=()=>el.classList.remove("morphing");
+    });
+
+    // 공통 개체가 없는 콘텐츠만 짧게 나타나고 사라지게 해 전체 페이지 페이드와 구분한다.
+    if (oldSlide) {
+      oldSlide.querySelectorAll(":scope > *").forEach(el => {
+        if (el.matches("[data-morph]")) return;
+        const anim=el.animate(
+          [{opacity:1,transform:"translateY(0)"},{opacity:0,transform:`translateY(${-direction*10}px)`}],
+          {duration:Math.round(DURATION*.58),easing:"ease-in",fill:"forwards"}
+        );
+        activeAnimations.push(anim);
+      });
+      oldSlide.querySelectorAll("[data-morph]").forEach(el => {
+        if (matchedNew.has(el)) return;
+        const anim=el.animate([{opacity:1},{opacity:0}],{duration:Math.round(DURATION*.5),fill:"forwards"});
+        activeAnimations.push(anim);
+      });
+    }
+    newSlide.querySelectorAll(":scope > *").forEach(el => {
+      if (el.matches("[data-morph]")) return;
+      el.animate(
+        [{opacity:0,transform:`translateY(${direction*12}px)`},{opacity:1,transform:"translateY(0)"}],
+        {duration:Math.round(DURATION*.72),delay:50,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"}
+      );
+    });
+    newSlide.querySelectorAll("[data-morph]").forEach(el => {
+      if (matchedNew.has(el)) return;
+      el.animate([{opacity:0,transform:`translateY(${direction*14}px) scale(.97)`},{opacity:1,transform:"translateY(0) scale(1)"}],
+        {duration:Math.round(DURATION*.7),delay:60,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"});
     });
 
     window.setTimeout(() => {
@@ -119,7 +173,7 @@
       });
       busy = false;
       activeAnimations = [];
-    }, DURATION + 50);
+    }, DURATION + 70);
   }
 
   function nextSlide(){ transitionTo(current + 1); }
