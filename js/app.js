@@ -66,7 +66,7 @@
     }).map(el => {
       const style = getComputedStyle(el);
       const text = ((el.innerText || el.textContent || "") + " " +
-        [...el.querySelectorAll("img")].map(img => img.alt || "").join(" ")).toLowerCase().replace(/\\s+/g," ").trim().slice(0,700);
+        [...el.querySelectorAll("img")].map(img => img.alt || "").join(" ")).toLowerCase().replace(/\s+/g," ").trim().slice(0,700);
       return {
         el,
         key: el.dataset.morph || "",
@@ -84,7 +84,7 @@
 
   function similarity(a,b) {
     const tokens = value => {
-      const words = value.match(/[\\p{L}\\p{N}]+/gu) || [];
+      const words = value.match(/[\p{L}\p{N}]+/gu) || [];
       const result = new Set(words.filter(word => word.length > 1));
       words.forEach(word => {
         if (/^[가-힣]+$/.test(word) && word.length > 2) {
