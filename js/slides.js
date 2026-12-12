@@ -95,7 +95,7 @@ window.SLIDES = [
     </div>
     <div class="card blue" data-morph="ultraair">
       <div class="number">RESEARCH CASE · ULTRAIR</div>
-      <div class="placeholder" style="min-height:230px"><div class="placeholder-icon">✈　↗　🛰</div><strong>항공기–위성 레이저 링크</strong><span>관련 프로젝트 이미지 삽입 영역</span></div>
+      <figure class="laser-image"><img src="assets/imageView.jpeg" alt="항공우주 분야의 항공기와 위성 간 레이저 통신 관련 이미지"><figcaption>항공기와 위성 사이의 레이저 통신 응용</figcaption></figure>
       <h3 style="margin-top:18px">실제 연구 사례</h3>
       <p>ESA, Airbus, TNO 등이 참여한 항공기와 정지궤도 위성 사이의 레이저 통신 개발 프로젝트.</p>
       <p class="small" style="margin-top:10px">발표 자료에 기재한 2025년 비행시험 및 시연 내용은 참고문헌 원문 확인 후 최종 확정.</p>
