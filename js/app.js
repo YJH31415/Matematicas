@@ -102,9 +102,6 @@
     }
 
     const direction = target > oldIndex ? 1 : -1;
-    const matchedOld = new Set();
-    const matchedNew = new Set();
-
     // 같은 data-morph 이름과 순번을 가진 개체끼리 실제 위치·크기·색·모서리를 보간한다.
     const seenKeys = new Map();
     const matchedNew = new Set();
