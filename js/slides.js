@@ -81,8 +81,8 @@ window.SLIDES = [
   <div class="callout" data-morph="key">행렬 곱셈으로 여러 센서의 측정값을 거울의 작동 명령으로 변환할 수 있다.</div>`},
 {title:"적응 광학의 실제 활용",kicker:"07 · 응용 분야",html:`
   <div class="grid two">
-    <article class="card" data-morph="astronomy"><div class="placeholder"><div class="placeholder-icon">✦</div><strong>천문 관측 이미지 영역</strong><span>망원경 · 별 · 은하</span></div><h3 style="margin-top:20px">① 천문학</h3><ul class="bullet-list"><li>대기 난류로 인한 별빛의 왜곡 보정</li><li>별과 은하의 고해상도 관측</li><li>외계행성 주변 천체 관측</li></ul></article>
-    <article class="card blue" data-morph="medicine"><div class="placeholder"><div class="placeholder-icon">◉</div><strong>망막 관찰 이미지 영역</strong><span>망막 · 광수용체 · 미세혈관</span></div><h3 style="margin-top:20px">② 의학</h3><ul class="bullet-list"><li>눈에서 발생하는 광학적 왜곡 보정</li><li>망막의 광수용체와 미세혈관 관찰</li><li>망막 질환 연구</li></ul></article>
+    <article class="card" data-morph="astronomy"><div class="application-image"><img src="assets/Astronomy.jpeg" alt="천문 관측 이미지: 망원경과 별·은하"></div><h3 style="margin-top:20px">① 천문학</h3><ul class="bullet-list"><li>대기 난류로 인한 별빛의 왜곡 보정</li><li>별과 은하의 고해상도 관측</li><li>외계행성 주변 천체 관측</li></ul></article>
+    <article class="card blue" data-morph="medicine"><div class="application-image"><img src="assets/aocl-20-1-5f1.jpg" alt="적응 광학을 이용한 망막 관찰 이미지"></div><h3 style="margin-top:20px">② 의학</h3><ul class="bullet-list"><li>눈에서 발생하는 광학적 왜곡 보정</li><li>망막의 광수용체와 미세혈관 관찰</li><li>망막 질환 연구</li></ul></article>
   </div>
   <div class="callout" data-morph="key">공통점 · 광학적 왜곡을 측정하고 보정하여 영상의 품질을 높인다.</div>`},
 {title:"항공우주 분야 — 항공기와 위성의 레이저 통신",kicker:"08 · 항공우주 응용",html:`
