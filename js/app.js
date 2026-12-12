@@ -51,8 +51,8 @@
       if(!key||key==="key"||seen.has(key))return false;
       seen.add(key);
       // 중첩된 morph 노드는 부모와 동시에 이동시키지 않는다.
-      let p=el.parentElement;
-      while(p&&p!==root){if(p.hasAttribute("data-morph"))return false;p=p.parentElement;}
+      const hasNamedChild=[...el.querySelectorAll("[data-morph]")].some(child=>child.dataset.morph&&child.dataset.morph!=="key");
+      if(hasNamedChild)return false;
       return true;
     }).map(el=>({key:el.dataset.morph,el,rect:el.getBoundingClientRect(),style:getComputedStyle(el)}));
   }
