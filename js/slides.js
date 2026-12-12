@@ -33,11 +33,11 @@ window.SLIDES = [
 {title:"적응 광학의 작동 과정",kicker:"03 · 폐루프 제어",html:`
   <div class="grid two">
     <div class="process-list" data-morph="steps">
-      <div class="process-item"><b>①</b><span><strong>파면 측정</strong> · 파면 센서가 들어오는 빛의 왜곡 정도를 측정한다.</span></div>
-      <div class="process-item"><b>②</b><span><strong>데이터 분석</strong> · 컴퓨터가 센서 데이터를 분석하고 보정값을 계산한다.</span></div>
-      <div class="process-item"><b>③</b><span><strong>거울 변형</strong> · 액추에이터가 변형 거울의 표면을 미세하게 조절한다.</span></div>
-      <div class="process-item"><b>④</b><span><strong>왜곡 보정</strong> · 반사된 빛의 파면을 원래 형태에 가깝게 만든다.</span></div>
-      <div class="process-item"><b>⑤</b><span><strong>반복</strong> · 남아 있는 왜곡을 다시 측정하고 보정한다.</span></div>
+      <div class="process-item" data-morph="step-measure"><b>①</b><span><strong>파면 측정</strong> · 파면 센서가 들어오는 빛의 왜곡 정도를 측정한다.</span></div>
+      <div class="process-item" data-morph="step-analysis"><b>②</b><span><strong>데이터 분석</strong> · 컴퓨터가 센서 데이터를 분석하고 보정값을 계산한다.</span></div>
+      <div class="process-item" data-morph="step-deform"><b>③</b><span><strong>거울 변형</strong> · 액추에이터가 변형 거울의 표면을 미세하게 조절한다.</span></div>
+      <div class="process-item" data-morph="step-correct"><b>④</b><span><strong>왜곡 보정</strong> · 반사된 빛의 파면을 원래 형태에 가깝게 만든다.</span></div>
+      <div class="process-item" data-morph="step-repeat"><b>⑤</b><span><strong>반복</strong> · 남아 있는 왜곡을 다시 측정하고 보정한다.</span></div>
     </div>
     <div class="card blue" data-morph="loop">
       <div class="number">CLOSED-LOOP CONTROL</div>
