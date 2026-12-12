@@ -56,8 +56,8 @@ window.SLIDES = [
 {title:"행렬은 왜 필요할까?",kicker:"05 · 수학적 모델",html:`
   <div class="card soft" data-morph="assumption"><strong>가정</strong> · 센서 2개가 왜곡을 측정하고, 거울의 액추에이터 2개가 빛의 왜곡을 보정한다.</div>
   <div class="grid three">
-    <div class="card matrix-card" data-morph="vector"><div class="matrix-label">① 센서 측정값</div><div class="equation">S = ( 2, −1 )ᵀ</div><span class="tag">측정 벡터</span></div>
-    <div class="card matrix-card pink" data-morph="matrix"><div class="matrix-label">② 제어 행렬</div><div class="equation">C = [ 1   0.5<br>−0.5   1 ]</div><span class="tag">관계 표현</span></div>
+    <div class="card matrix-card" data-morph="vector"><div class="matrix-label">① 센서 측정값</div><div class="matrix-expression"><span class="math-symbol">S =</span><span class="matrix column-matrix" aria-label="2행 1열 행렬"><span>2</span><span>−1</span></span></div><span class="tag">측정 벡터</span></div>
+    <div class="card matrix-card pink" data-morph="matrix"><div class="matrix-label">② 제어 행렬</div><div class="matrix-expression"><span class="math-symbol">C =</span><span class="matrix" aria-label="2행 2열 행렬"><span>1</span><span>0.5</span><span>−0.5</span><span>1</span></span></div><span class="tag">관계 표현</span></div>
     <div class="card matrix-card blue" data-morph="output"><div class="matrix-label">③ 제어 명령</div><div class="equation">U = −CS</div><span class="tag">액추에이터 입력</span></div>
   </div>
   <div class="callout" data-morph="key">행렬은 여러 변수 사이의 관계를 체계적으로 표현하고, 각 거울 작동 장치에 필요한 명령값을 계산하는 도구이다.</div>`},
@@ -66,7 +66,7 @@ window.SLIDES = [
     <div class="card matrix-card" data-morph="calculation">
       <div class="matrix-label">보정 명령 계산</div>
       <div class="equation">U = −CS</div>
-      <div class="equation">= − [ 1   0.5 ] [ 2 ]<br>　 [−0.5   1 ] [−1]</div>
+      <div class="matrix-product"><span class="math-symbol">= −</span><span class="matrix" aria-label="2행 2열 행렬"><span>1</span><span>0.5</span><span>−0.5</span><span>1</span></span><span class="math-symbol">×</span><span class="matrix column-matrix" aria-label="2행 1열 행렬"><span>2</span><span>−1</span></span></div>
       <div class="callout" style="width:100%;text-align:left">첫 번째 성분<br>1 × 2 + 0.5 × (−1) = 1.5<br><br>두 번째 성분<br>−0.5 × 2 + 1 × (−1) = −2</div>
     </div>
     <div class="card" data-morph="result">
