@@ -77,10 +77,11 @@
     return map;
   }
 
-  // 지정된 카드 외곽만 별도 레이어에서 이동시킨다. 카드 내부 콘텐츠에는 손대지 않는다.
+  // 5↔6페이지에서 카드 외곽만 새 슬라이드 내부의 별도 하위 레이어로 이동시킨다.
+  // 부모 grid의 페이드와 무관하게 외곽이 계속 보이고, 새 카드 콘텐츠는 그 위에 렌더링된다.
   function animateTargetCardShells(oldSlide, newSlide, oldIndex, target, activeList) {
     if (!oldSlide || !((oldIndex === 4 && target === 5) || (oldIndex === 5 && target === 4))) {
-      return { oldCards: new Set(), newCards: new Set() };
+      return { oldCards: new Set(), newCards: new Set(), cleanup() {} };
     }
 
     const forward = oldIndex === 4;
@@ -89,12 +90,25 @@
       : [["vector", "sensor"], ["matrix", "mirror"], ["output", "computer"]];
     const oldCards = new Set();
     const newCards = new Set();
+    const shells = [];
+    const targetStyles = [];
+    const contentLayers = [];
     const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
     const stageRect = stage.getBoundingClientRect();
-    const oldZ = oldSlide.style.zIndex;
-    const newZ = newSlide.style.zIndex;
+
     oldSlide.style.zIndex = "0";
     newSlide.style.zIndex = "2";
+
+    // 새 슬라이드의 일반 콘텐츠를 shell보다 위에 둔다.
+    Array.from(newSlide.children).forEach(el => {
+      contentLayers.push({
+        el,
+        position: el.style.position,
+        zIndex: el.style.zIndex
+      });
+      el.style.position = "relative";
+      el.style.zIndex = "2";
+    });
 
     pairs.forEach(([fromKey, toKey]) => {
       const from = oldSlide.querySelector('[data-morph="' + fromKey + '"]');
@@ -137,9 +151,17 @@
         boxShadow: fromStyle.boxShadow,
         opacity: fromStyle.opacity
       });
-      layer.appendChild(shell);
+      newSlide.appendChild(shell);
+      shells.push(shell);
 
-      // 원본 카드의 외곽만 투명화한다. 내부 텍스트·이미지·행렬 DOM은 변경하지 않는다.
+      targetStyles.push({
+        to,
+        background: to.style.background,
+        borderColor: to.style.borderColor,
+        boxShadow: to.style.boxShadow
+      });
+
+      // 카드 배경만 투명화한다. 글자·그림·행렬 DOM과 애니메이션은 유지한다.
       from.style.background = "transparent";
       from.style.borderColor = "transparent";
       from.style.boxShadow = "none";
@@ -177,19 +199,29 @@
         easing: "cubic-bezier(.22,1,.36,1)",
         fill: "both"
       });
-      animation.onfinish = () => {
-        shell.remove();
-        to.style.removeProperty("background");
-        to.style.removeProperty("border-color");
-        to.style.removeProperty("box-shadow");
-        newSlide.style.zIndex = newZ;
-      };
+
       activeList.push(animation);
       oldCards.add(from);
       newCards.add(to);
     });
 
-    return { oldCards, newCards };
+    return {
+      oldCards,
+      newCards,
+      cleanup() {
+        shells.forEach(shell => shell.remove());
+        targetStyles.forEach(({to, background, borderColor, boxShadow}) => {
+          to.style.background = background;
+          to.style.borderColor = borderColor;
+          to.style.boxShadow = boxShadow;
+        });
+        contentLayers.forEach(({el, position, zIndex}) => {
+          el.style.position = position;
+          el.style.zIndex = zIndex;
+        });
+        newSlide.style.zIndex = "";
+      }
+    };
   }
 
   function transitionTo(target) {
@@ -220,6 +252,7 @@
     updateControls();
 
     if (reducedMotion) {
+      targetedCards.cleanup();
       if (oldSlide) oldSlide.remove();
       busy = false;
       return;
@@ -256,8 +289,6 @@
     if (oldSlide) {
       oldSlide.querySelectorAll(":scope > *").forEach(el => {
         if (el.matches("[data-morph]")) return;
-        // 카드 외곽 이동 중에는 부모 grid의 opacity 전환이 카드까지 숨기지 않도록 한다.
-        if ([...targetedCards.oldCards].some(card => el.contains(card))) return;
         const anim=el.animate(
           [{opacity:1,transform:"translateY(0)"},{opacity:0,transform:`translateY(${-direction*10}px)`}],
           {duration:Math.round(DURATION*.58),easing:"ease-in",fill:"forwards"}
@@ -272,8 +303,6 @@
     }
     newSlide.querySelectorAll(":scope > *").forEach(el => {
       if (el.matches("[data-morph]")) return;
-      // 도착 카드가 들어 있는 부모 grid도 투명도 전환에서 제외해 외곽을 끊김 없이 보인다.
-      if ([...targetedCards.newCards].some(card => el.contains(card))) return;
       el.animate(
         [{opacity:0,transform:`translateY(${direction*12}px)`},{opacity:1,transform:"translateY(0)"}],
         {duration:Math.round(DURATION*.72),delay:50,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"}
@@ -287,6 +316,7 @@
 
     window.setTimeout(() => {
       if (oldSlide && oldSlide.isConnected) oldSlide.remove();
+      targetedCards.cleanup();
       newSlide.querySelectorAll("[data-morph]").forEach(el => {
         el.style.removeProperty("transform");
         el.style.removeProperty("opacity");
