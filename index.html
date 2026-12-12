@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#FFFDF9">
+  <meta name="description" content="빛의 왜곡을 보정하기 위한 행렬의 쓰임 — 적응 광학의 수학적 원리와 항공우주 분야의 활용">
+  <title>빛의 왜곡을 보정하기 위한 행렬의 쓰임</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <main class="presentation" aria-label="웹 프레젠테이션">
+    <div class="stage" id="stage">
+      <div class="ambient ambient-pink"></div>
+      <div class="ambient ambient-blue"></div>
+      <div class="ambient ambient-yellow"></div>
+      <div class="slide-layer" id="slide-layer" aria-live="polite"></div>
+      <nav class="controls" aria-label="슬라이드 조작">
+        <button class="nav-button" id="prev" type="button" aria-label="이전 페이지"><span aria-hidden="true">←</span><b>이전</b></button>
+        <div class="progress-wrap">
+          <span class="slide-counter" id="counter">01 / 12</span>
+          <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+        </div>
+        <div class="control-right">
+          <button class="nav-button primary" id="next" type="button" aria-label="다음 페이지"><b>다음</b><span aria-hidden="true">→</span></button>
+          <button class="icon-button" id="fullscreen" type="button" aria-label="전체 화면" title="전체 화면 (F)">⛶</button>
+        </div>
+      </nav>
+      <div class="keyboard-hint">← → 페이지 이동 · F 전체 화면</div>
+    </div>
+  </main>
+  <script src="./js/slides.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
