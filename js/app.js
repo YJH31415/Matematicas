@@ -35,6 +35,19 @@
     } else {
       section.innerHTML = data.html;
     }
+    // 자동 모핑 키: 모든 주요 텍스트·카드·도형을 전환 대상에 포함
+    const morphSelectors = [
+      ".slide-heading", ".eyebrow", ".kicker", "h1", "h2", "h3",
+      ".card", ".mini-card", ".placeholder", ".callout", ".tag",
+      ".process-item", ".step-card", ".reference", ".result-card",
+      ".diagram", ".matrix-expression", ".matrix-product", ".equation",
+      ".bullet-list li", ".lead", ".presenter", ".number", ".footer-note"
+    ];
+    morphSelectors.forEach(selector => {
+      section.querySelectorAll(selector).forEach((el, index) => {
+        if (!el.hasAttribute("data-morph")) el.dataset.morph = "auto:" + selector + ":" + index;
+      });
+    });
     return section;
   }
 
@@ -93,14 +106,14 @@
     const matchedNew = new Set();
 
     // 같은 data-morph 이름과 순번을 가진 개체끼리 실제 위치·크기·색·모서리를 보간한다.
+    const seenKeys = new Map();
+    const matchedNew = new Set();
     newSlide.querySelectorAll("[data-morph]").forEach(el => {
       const key = el.dataset.morph;
-      const newGroup = newRects.get(key) || [];
-      const oldGroup = oldRects.get(key) || [];
-      const index = Array.from(newSlide.querySelectorAll("[data-morph]"))
-        .filter(node => node.dataset.morph === key).indexOf(el);
-      const from = oldGroup[index];
-      const to = newGroup[index];
+      const index = seenKeys.get(key) || 0;
+      seenKeys.set(key, index + 1);
+      const from = (oldRects.get(key) || [])[index];
+      const to = (newRects.get(key) || [])[index];
       if (!from || !to) return;
       const a = from.rect, b = to.rect;
       const stageScale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
@@ -109,27 +122,9 @@
       const sx = Math.max(.35, Math.min(2.5, a.width / Math.max(1,b.width)));
       const sy = Math.max(.35, Math.min(2.5, a.height / Math.max(1,b.height)));
       const anim = el.animate([
-        {
-          transformOrigin:"top left",
-          transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`,
-          backgroundColor:from.backgroundColor,
-          color:from.color,
-          borderColor:from.borderColor,
-          borderRadius:from.borderRadius,
-          boxShadow:from.boxShadow,
-          opacity:Math.max(.25,Number(from.opacity))
-        },
-        {
-          transformOrigin:"top left",
-          transform:"translate(0,0) scale(1,1)",
-          backgroundColor:to.backgroundColor,
-          color:to.color,
-          borderColor:to.borderColor,
-          borderRadius:to.borderRadius,
-          boxShadow:to.boxShadow,
-          opacity:1
-        }
-      ], {duration:DURATION,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"});
+        {transformOrigin:"top left",transform:"translate("+dx+"px,"+dy+"px) scale("+sx+","+sy+")",backgroundColor:from.backgroundColor,color:from.color,borderColor:from.borderColor,borderRadius:from.borderRadius,boxShadow:from.boxShadow,opacity:Math.max(.25,Number(from.opacity))},
+        {transformOrigin:"top left",transform:"translate(0,0) scale(1,1)",backgroundColor:to.backgroundColor,color:to.color,borderColor:to.borderColor,borderRadius:to.borderRadius,boxShadow:to.boxShadow,opacity:1}
+      ],{duration:DURATION,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"});
       el.classList.add("morphing");
       matchedNew.add(el);
       activeAnimations.push(anim);
