@@ -181,8 +181,9 @@
     const stageRect=stage.getBoundingClientRect();
     const usedOld=new Set(),usedNew=new Set();
     const oldByKey=new Map(),newByKey=new Map();
-    oldNodes.forEach(node=>{if(node.key)oldByKey.set(node.key,node);});
-    newNodes.forEach(node=>{if(node.key)newByKey.set(node.key,node);});
+    const genericKeys=new Set(["key"]);
+    oldNodes.forEach(node=>{if(node.key&&!genericKeys.has(node.key))oldByKey.set(node.key,node);});
+    newNodes.forEach(node=>{if(node.key&&!genericKeys.has(node.key))newByKey.set(node.key,node);});
 
     // 1) 명시적 병합·분할 관계: 텍스트는 겹치지 않게 목적지에서만 표시하고,
     //    카드의 시각적 외곽만 여러 방향으로 이동시킨다.
@@ -191,7 +192,13 @@
       const sources=relation.from.map(key=>oldByKey.get(key)).filter(Boolean);
       const destinations=relation.to.map(key=>newByKey.get(key)).filter(Boolean);
       if(!sources.length||!destinations.length)return;
-      sources.forEach(source=>usedOld.add(source));
+      sources.forEach(source=>{
+        usedOld.add(source);
+        const exit=source.el.animate([{opacity:1},{opacity:0}],{
+          duration:Math.round(DURATION*.62),delay:45,easing:"ease-in",fill:"both"
+        });
+        activeAnimations.push(exit);
+      });
       destinations.forEach(destination=>usedNew.add(destination));
       if(relation.type==="merge"){
         destinations.forEach(destination=>{
