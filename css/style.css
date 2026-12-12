@@ -113,3 +113,13 @@ p{font-size:25px;line-height:1.55;margin:0;color:#66584D}
 .matrix-card .matrix{font-size:43px;column-gap:26px;padding:7px 22px}
 .matrix-card .math-symbol{font-size:43px}
 .card.matrix-card .equation{font-size:48px}
+
+/* 행렬 정렬 및 열벡터 괄호 보정 */
+.matrix{line-height:1.18;min-height:92px}
+.matrix.column-matrix{min-height:92px;grid-template-columns:minmax(68px,auto);justify-items:center}
+.matrix-product .matrix{font-size:38px;column-gap:18px;padding-left:17px;padding-right:17px}
+.matrix-product .matrix.column-matrix{font-size:38px;min-width:62px}
+.matrix-product .math-symbol{font-size:38px}
+.matrix-expression .matrix{font-size:44px}
+.matrix-expression .math-symbol{font-size:44px}
+.matrix:before,.matrix:after{border-top-width:2.5px;border-bottom-width:2.5px}
