@@ -128,12 +128,14 @@
         el, position: el.style.position, zIndex: el.style.zIndex
       }));
       targetStates.push({
-        to, surface, position: to.style.position,
+        to, surface, position: to.style.position, overflow: to.style.overflow,
         background: to.style.background, borderColor: to.style.borderColor,
         boxShadow: to.style.boxShadow, childStates
       });
 
       if (getComputedStyle(to).position === "static") to.style.position = "relative";
+      // 5페이지 카드에는 overflow:hidden이 적용되어 있어 출발 위치의 표면이 잘리지 않게 해제한다.
+      to.style.overflow = "visible";
       to.insertBefore(surface, to.firstChild);
       childStates.forEach(({el}) => {
         el.style.position = "relative";
@@ -175,9 +177,10 @@
     return {
       oldCards, newCards,
       cleanup() {
-        targetStates.forEach(({to, surface, position, background, borderColor, boxShadow, childStates}) => {
+        targetStates.forEach(({to, surface, position, overflow, background, borderColor, boxShadow, childStates}) => {
           surface.remove();
           to.style.position = position;
+          to.style.overflow = overflow;
           to.style.background = background;
           to.style.borderColor = borderColor;
           to.style.boxShadow = boxShadow;
