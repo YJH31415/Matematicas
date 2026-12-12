@@ -99,3 +99,17 @@ p{font-size:25px;line-height:1.55;margin:0;color:#66584D}
 .slide.is-entering{pointer-events:none}
 .morphing{will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){:root{--duration:1ms}.progress-fill{transition:none}}
+
+
+/* 수학 행렬: 숫자 정렬과 괄호 높이를 독립적으로 제어 */
+.matrix-expression,.matrix-product{display:flex;align-items:center;justify-content:center;gap:18px;min-width:0}
+.matrix-product{gap:16px;margin:22px 0 28px}
+.math-symbol{font-family:"Times New Roman",serif;font-size:42px;white-space:nowrap}
+.matrix{position:relative;display:inline-grid;grid-template-columns:repeat(2,minmax(42px,auto));grid-template-rows:repeat(2,1fr);column-gap:22px;row-gap:4px;padding:5px 19px;align-items:center;justify-items:center;font-family:"Times New Roman",serif;font-size:39px;line-height:1.22;white-space:nowrap}
+.matrix:before,.matrix:after{content:"";position:absolute;top:0;bottom:0;width:10px;border-top:3px solid currentColor;border-bottom:3px solid currentColor}
+.matrix:before{left:0;border-left:3px solid currentColor;border-radius:4px 0 0 4px}
+.matrix:after{right:0;border-right:3px solid currentColor;border-radius:0 4px 4px 0}
+.matrix.column-matrix{grid-template-columns:1fr;grid-template-rows:repeat(2,1fr);row-gap:4px;min-width:52px}
+.matrix-card .matrix{font-size:43px;column-gap:26px;padding:7px 22px}
+.matrix-card .math-symbol{font-size:43px}
+.card.matrix-card .equation{font-size:48px}
