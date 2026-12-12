@@ -71,7 +71,7 @@ window.SLIDES = [
     </div>
     <div class="card" data-morph="result">
       <div class="number">FINAL RESULT</div><h3>계산 결과</h3>
-      <div class="result-card"><div class="equation">U = (−1.5, 2)ᵀ</div><p>최종 보정 명령</p></div>
+      <div class="result-card"><div class="matrix-expression"><span class="math-symbol">U =</span><span class="matrix column-matrix" aria-label="2행 1열 행렬"><span>−1.5</span><span>2</span></span></div><p>최종 보정 명령</p></div>
       <div class="mini-card" style="margin-top:18px"><h3>액추에이터 작동값</h3><p>첫 번째 액추에이터: <strong>−1.5</strong></p><p>두 번째 액추에이터: <strong>+2</strong></p></div>
       <p class="footer-note" style="margin-top:18px">※ 위 수치는 행렬의 활용 원리를 설명하기 위한 가상의 예시이다.</p>
     </div>
