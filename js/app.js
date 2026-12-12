@@ -97,8 +97,9 @@
       const from = oldRects.get(key);
       const to = newRects.get(key);
       if (!from || !to) return;
-      const dx = from.left - to.left;
-      const dy = from.top - to.top;
+      const stageScale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      const dx = (from.left - to.left) / stageScale;
+      const dy = (from.top - to.top) / stageScale;
       const sx = Math.max(.55, Math.min(1.8, from.width / Math.max(1,to.width)));
       const sy = Math.max(.55, Math.min(1.8, from.height / Math.max(1,to.height)));
       const anim = el.animate([
