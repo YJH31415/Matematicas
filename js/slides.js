@@ -42,8 +42,10 @@ window.SLIDES = [
     <div class="card blue" data-morph="loop">
       <div class="number">CLOSED-LOOP CONTROL</div>
       <h3>측정 → 계산 → 보정 → 재측정</h3>
-      <div class="diagram"><div class="orbit"></div><div class="orbit two"></div><div class="orb"></div></div>
-      <p class="small" style="margin-top:16px"><strong>파면:</strong> 파동에서 같은 위상을 가진 점들을 연결한 면. 대기 난류를 통과하면 평평한 파면이 울퉁불퉁하게 변한다.</p>
+      <figure class="ao-process-figure">
+        <img src="assets/Adaptive-Optics.png" alt="적응 광학의 작동 과정: 파면 센서, 제어 시스템, 변형 거울, 빔 스플리터와 과학 카메라의 광 경로">
+        <figcaption>파면 센서가 왜곡을 측정하고, 제어 시스템이 변형 거울을 조절해 빛을 보정한다.</figcaption>
+      </figure>
     </div>
   </div>`},
 {title:"적응 광학의 핵심 장치",kicker:"04 · 시스템 구성",html:`
