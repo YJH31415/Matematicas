@@ -77,121 +77,72 @@
     return map;
   }
 
-  // 5↔6페이지: 실제 목적지 카드 내부의 배경 표면만 실측 크기로 이동·변형한다.
-  // 별도의 카드 복제본을 만들지 않으며, 카드 안의 텍스트·이미지·행렬은 건드리지 않는다.
-  function animateTargetCardShells(oldSlide, newSlide, oldIndex, target, activeList) {
+  // 5↔6페이지: 목적지의 실제 카드 요소 자체를 출발 카드의 위치·크기에서 모핑한다.
+  // 별도의 복제 카드나 배경 표면을 만들지 않는다.
+  function animateMappedCardElements(oldSlide, newSlide, oldIndex, target, activeList) {
     if (!oldSlide || !((oldIndex === 4 && target === 5) || (oldIndex === 5 && target === 4))) {
       return { oldCards: new Set(), newCards: new Set(), cleanup() {} };
     }
+
     const pairs = oldIndex === 4
       ? [["sensor", "vector"], ["mirror", "matrix"], ["computer", "output"]]
       : [["vector", "sensor"], ["matrix", "mirror"], ["output", "computer"]];
+
     const oldCards = new Set();
     const newCards = new Set();
-    const targetStates = [];
     const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-    oldSlide.style.zIndex = "0";
-    newSlide.style.zIndex = "2";
 
     pairs.forEach(([fromKey, toKey]) => {
       const from = oldSlide.querySelector('[data-morph="' + fromKey + '"]');
       const to = newSlide.querySelector('[data-morph="' + toKey + '"]');
       if (!from || !to) return;
 
-      // 실제 렌더링된 두 카드의 좌표와 너비·높이를 측정한다.
+      // 양쪽 카드의 실제 렌더링 사각형과 스타일을 측정한다.
       const a = from.getBoundingClientRect();
       const b = to.getBoundingClientRect();
       const fromStyle = getComputedStyle(from);
       const toStyle = getComputedStyle(to);
-      const start = {
-        left: (a.left - b.left) / scale,
-        top: (a.top - b.top) / scale,
-        width: a.width / scale,
-        height: a.height / scale
-      };
-      const finish = { left: 0, top: 0, width: b.width / scale, height: b.height / scale };
 
-      // 임시 복제 카드를 만들지 않고, 실제 목적지 카드의 배경 표면을 이동시킨다.
-      const surface = document.createElement("div");
-      surface.setAttribute("aria-hidden", "true");
-      Object.assign(surface.style, {
-        position: "absolute", boxSizing: "border-box", pointerEvents: "none",
-        zIndex: "0", margin: "0",
-        left: start.left + "px", top: start.top + "px",
-        width: start.width + "px", height: start.height + "px",
-        backgroundColor: fromStyle.backgroundColor,
-        backgroundImage: fromStyle.backgroundImage,
-        border: fromStyle.borderTopWidth + " " + fromStyle.borderTopStyle + " " + fromStyle.borderTopColor,
-        borderRadius: fromStyle.borderRadius, boxShadow: fromStyle.boxShadow
-      });
-      const childStates = Array.from(to.children).map(el => ({
-        el, position: el.style.position, zIndex: el.style.zIndex
-      }));
-      targetStates.push({
-        to, surface, position: to.style.position, overflow: to.style.overflow,
-        background: to.style.background, borderColor: to.style.borderColor,
-        boxShadow: to.style.boxShadow, childStates
-      });
+      // 새 카드 자체를 이전 카드의 좌표와 크기에서 출발시킨다.
+      const dx = (a.left - b.left) / scale;
+      const dy = (a.top - b.top) / scale;
+      const sx = a.width / Math.max(1, b.width);
+      const sy = a.height / Math.max(1, b.height);
 
-      if (getComputedStyle(to).position === "static") to.style.position = "relative";
-      // 5페이지 카드에는 overflow:hidden이 적용되어 있어 출발 위치의 표면이 잘리지 않게 해제한다.
-      to.style.overflow = "visible";
-      to.insertBefore(surface, to.firstChild);
-      childStates.forEach(({el}) => {
-        el.style.position = "relative";
-        el.style.zIndex = "1";
-      });
+      // 이전 카드가 동시에 보이지 않게 하되, 새 카드의 콘텐츠는 그대로 유지한다.
+      from.style.visibility = "hidden";
 
-      // 원본 카드의 배경만 숨긴다. 카드 내부 콘텐츠와 그 애니메이션은 유지한다.
-      from.style.background = "transparent";
-      from.style.borderColor = "transparent";
-      from.style.boxShadow = "none";
-      to.style.background = "transparent";
-      to.style.borderColor = "transparent";
-      to.style.boxShadow = "none";
-
-      const animation = surface.animate([
+      const animation = to.animate([
         {
-          left: start.left + "px", top: start.top + "px",
-          width: start.width + "px", height: start.height + "px",
+          transformOrigin: "top left",
+          transform: "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")",
           backgroundColor: fromStyle.backgroundColor,
-          backgroundImage: fromStyle.backgroundImage,
-          borderColor: fromStyle.borderTopColor,
-          borderRadius: fromStyle.borderRadius, boxShadow: fromStyle.boxShadow
+          borderColor: fromStyle.borderColor,
+          borderRadius: fromStyle.borderRadius,
+          boxShadow: fromStyle.boxShadow
         },
         {
-          left: finish.left + "px", top: finish.top + "px",
-          width: finish.width + "px", height: finish.height + "px",
+          transformOrigin: "top left",
+          transform: "translate(0,0) scale(1,1)",
           backgroundColor: toStyle.backgroundColor,
-          backgroundImage: toStyle.backgroundImage,
-          borderColor: toStyle.borderTopColor,
-          borderRadius: toStyle.borderRadius, boxShadow: toStyle.boxShadow
+          borderColor: toStyle.borderColor,
+          borderRadius: toStyle.borderRadius,
+          boxShadow: toStyle.boxShadow
         }
-      ], { duration: DURATION, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" });
+      ], {
+        duration: DURATION,
+        easing: "cubic-bezier(.22,1,.36,1)",
+        fill: "both"
+      });
 
+      // 완료 시 애니메이션 효과를 해제해 목적지 카드의 원래 레이아웃으로 복귀시킨다.
+      animation.onfinish = () => animation.cancel();
       activeList.push(animation);
       oldCards.add(from);
       newCards.add(to);
     });
 
-    return {
-      oldCards, newCards,
-      cleanup() {
-        targetStates.forEach(({to, surface, position, overflow, background, borderColor, boxShadow, childStates}) => {
-          surface.remove();
-          to.style.position = position;
-          to.style.overflow = overflow;
-          to.style.background = background;
-          to.style.borderColor = borderColor;
-          to.style.boxShadow = boxShadow;
-          childStates.forEach(({el, position: childPosition, zIndex}) => {
-            el.style.position = childPosition;
-            el.style.zIndex = zIndex;
-          });
-        });
-        newSlide.style.zIndex = "";
-      }
-    };
+    return { oldCards, newCards, cleanup() {} };
   }
 
   function transitionTo(target) {
@@ -209,7 +160,7 @@
     newSlide.style.visibility = "visible";
 
     const oldIndex = current;
-    const targetedCards = animateTargetCardShells(oldSlide, newSlide, oldIndex, target, activeAnimations);
+    const targetedCards = animateMappedCardElements(oldSlide, newSlide, oldIndex, target, activeAnimations);
 
     // 2→3페이지의 두 핵심 개념 카드는 같은 data-morph 키를 공유한다.
     // 새 카드가 이전 카드의 정확한 좌표에서 출발하므로 이전 카드의 중복 표시를 막는다.
