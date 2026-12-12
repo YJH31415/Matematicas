@@ -66,7 +66,7 @@ window.SLIDES = [
     <div class="card matrix-card" data-morph="calculation">
       <div class="matrix-label">보정 명령 계산</div>
       <div class="equation">U = −CS</div>
-      <div class="matrix-product"><span class="math-symbol">= −</span><span class="matrix" aria-label="2행 2열 행렬"><span>1</span><span>0.5</span><span>−0.5</span><span>1</span></span><span class="math-symbol">×</span><span class="matrix column-matrix" aria-label="2행 1열 행렬"><span>2</span><span>−1</span></span></div>
+      <div class="matrix-product" aria-label="2행 2열 행렬과 2행 1열 행렬의 곱"><span class="math-symbol">= −</span><span class="matrix" aria-label="2행 2열 행렬"><span>1</span><span>0.5</span><span>−0.5</span><span>1</span></span><span class="math-symbol">×</span><span class="matrix column-matrix" aria-label="2행 1열 행렬"><span>2</span><span>−1</span></span></div>
       <div class="callout" style="width:100%;text-align:left">첫 번째 성분<br>1 × 2 + 0.5 × (−1) = 1.5<br><br>두 번째 성분<br>−0.5 × 2 + 1 × (−1) = −2</div>
     </div>
     <div class="card" data-morph="result">
