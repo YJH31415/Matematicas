@@ -51,7 +51,7 @@ window.SLIDES = [
 {title:"적응 광학의 핵심 장치",kicker:"04 · 시스템 구성",html:`
   <div class="grid three">
     <article class="card" data-morph="sensor"><div class="number">01 · MEASUREMENT</div><div class="device-image"><img src="assets/images.jpeg" alt="파면 센서"><span>파면 센서</span></div><h3 style="margin-top:20px">파면 센서</h3><ul class="bullet-list"><li>작은 렌즈들이 배열된 장치</li><li>빛을 여러 부분으로 나누어 기울기 측정</li><li>파면의 왜곡 정도 추정</li></ul></article>
-    <article class="card pink" data-morph="mirror"><div class="number">02 · CORRECTION</div><div class="device-image"><img src="assets/images.jpeg" alt="파면 센서"><span>파면 센서</span></div><h3 style="margin-top:20px">변형 거울</h3><ul class="bullet-list"><li>거울 뒤쪽에 여러 액추에이터 설치</li><li>컴퓨터 명령에 따라 표면 변형</li><li>빛의 파면 왜곡 보정</li></ul></article>
+    <article class="card pink" data-morph="mirror"><div class="number">02 · CORRECTION</div><div class="device-image"><img src="assets/12648_2025_3763_Fig3_HTML.png" alt="변형 거울"><span>변형 거울</span></div><h3 style="margin-top:20px">변형 거울</h3><ul class="bullet-list"><li>거울 뒤쪽에 여러 액추에이터 설치</li><li>컴퓨터 명령에 따라 표면 변형</li><li>빛의 파면 왜곡 보정</li></ul></article>
     <article class="card blue" data-morph="computer"><div class="number">03 · COMPUTATION</div><div class="device-image"><img src="assets/5e0191bc887877390554.jpg" alt="실시간 제어 컴퓨터"><span>실시간 제어 컴퓨터</span></div><h3 style="margin-top:20px">제어 컴퓨터</h3><ul class="bullet-list"><li>센서 데이터 분석</li><li>행렬 연산 수행</li><li>거울의 작동 명령 산출</li></ul></article>
   </div>
   <div class="callout" data-morph="key">센서는 측정하고, 컴퓨터는 계산하고, 거울은 보정한다.</div>`},
