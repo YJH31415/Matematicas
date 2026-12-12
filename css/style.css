@@ -123,3 +123,82 @@ p{font-size:25px;line-height:1.55;margin:0;color:#66584D}
 .matrix-expression .matrix{font-size:44px}
 .matrix-expression .math-symbol{font-size:44px}
 .matrix:before,.matrix:after{border-top-width:2.5px;border-bottom-width:2.5px}
+
+
+/* === 레이아웃 오버플로 수정: 04, 05, 08, 09페이지 === */
+/* 모든 대상 페이지에서 본문 그리드와 하단 요약을 서로 독립된 영역으로 유지 */
+.slide[data-index="3"],
+.slide[data-index="4"],
+.slide[data-index="7"],
+.slide[data-index="8"]{gap:18px}
+.slide[data-index="3"] .slide-heading,
+.slide[data-index="4"] .slide-heading,
+.slide[data-index="7"] .slide-heading,
+.slide[data-index="8"] .slide-heading{flex:none}
+.slide[data-index="3"] .grid,
+.slide[data-index="4"] .grid,
+.slide[data-index="7"] .grid,
+.slide[data-index="8"] .grid{flex:1 1 0;min-height:0}
+
+/* 04 / 작동 과정: 단계 행 높이를 줄이고 도식은 오른쪽 카드 안에서만 확장 */
+.slide[data-index="3"] .grid.two{grid-template-columns:.96fr 1.04fr;gap:20px}
+.slide[data-index="3"] .process-list{gap:9px;min-height:0}
+.slide[data-index="3"] .process-item{padding:13px 18px;grid-template-columns:48px 1fr;gap:14px;min-height:0}
+.slide[data-index="3"] .process-item b{width:42px;height:42px;font-size:19px}
+.slide[data-index="3"] .process-item span{font-size:20px;line-height:1.32}
+.slide[data-index="3"] [data-morph="loop"]{display:flex;flex-direction:column;min-height:0;padding:26px 30px}
+.slide[data-index="3"] [data-morph="loop"] h3{font-size:27px;margin-bottom:12px}
+.slide[data-index="3"] [data-morph="loop"] .diagram{height:auto;flex:1 1 0;min-height:180px;max-height:340px}
+.slide[data-index="3"] [data-morph="loop"] .small{flex:none;font-size:17px;line-height:1.38;margin-top:12px!important}
+
+/* 05 / 핵심 장치: 그림 자리의 높이를 줄여 카드 설명과 요약 문구에 공간 배정 */
+.slide[data-index="4"] .grid.three{gap:18px}
+.slide[data-index="4"] .grid.three>.card{padding:24px 26px;display:flex;flex-direction:column;min-height:0}
+.slide[data-index="4"] .grid.three>.card .number{margin-bottom:10px}
+.slide[data-index="4"] .grid.three>.card .placeholder{height:145px!important;min-height:145px!important;max-height:145px;flex:none;padding:14px}
+.slide[data-index="4"] .grid.three>.card .placeholder-icon{font-size:42px;margin-bottom:8px}
+.slide[data-index="4"] .grid.three>.card .placeholder strong{font-size:21px;margin-bottom:5px}
+.slide[data-index="4"] .grid.three>.card .placeholder span{font-size:16px;line-height:1.3}
+.slide[data-index="4"] .grid.three>.card h3{font-size:25px;margin:14px 0 9px}
+.slide[data-index="4"] .grid.three>.card .bullet-list{gap:8px}
+.slide[data-index="4"] .grid.three>.card .bullet-list li{font-size:20px;line-height:1.32;padding-left:22px}
+.slide[data-index="4"] .grid.three>.card .bullet-list li:before{width:7px;height:7px}
+
+/* 08 / 실제 활용: 이미지와 제목·목록을 명확히 분리 */
+.slide[data-index="7"] .grid.two{gap:22px}
+.slide[data-index="7"] .grid.two>.card{display:flex;flex-direction:column;min-height:0;padding:26px 30px}
+.slide[data-index="7"] .grid.two>.card .placeholder{height:230px;min-height:230px;max-height:230px;flex:none;padding:20px}
+.slide[data-index="7"] .grid.two>.card .placeholder-icon{font-size:48px;margin-bottom:10px}
+.slide[data-index="7"] .grid.two>.card .placeholder strong{font-size:22px;margin-bottom:6px}
+.slide[data-index="7"] .grid.two>.card .placeholder span{font-size:17px}
+.slide[data-index="7"] .grid.two>.card h3{font-size:26px;margin:14px 0 10px;flex:none}
+.slide[data-index="7"] .grid.two>.card .bullet-list{gap:10px}
+.slide[data-index="7"] .grid.two>.card .bullet-list li{font-size:21px;line-height:1.34}
+
+/* 09 / 항공우주: 상단 설명 카드와 하단 두 설명 카드·결론의 높이 재배분 */
+.slide[data-index="8"]{gap:16px}
+.slide[data-index="8"] .grid.image-split{grid-template-columns:1.08fr .92fr;gap:20px;flex:1 1 0;min-height:0}
+.slide[data-index="8"] .grid.image-split>.card{padding:24px 28px;min-height:0}
+.slide[data-index="8"] .grid.image-split>.card h3{font-size:26px;margin:0 0 10px}
+.slide[data-index="8"] .grid.image-split>.card .number{margin-bottom:10px}
+.slide[data-index="8"] .grid.image-split>.card .bullet-list{gap:9px}
+.slide[data-index="8"] .grid.image-split>.card .bullet-list li{font-size:21px;line-height:1.32}
+.slide[data-index="8"] .grid.image-split>[data-morph="ultraair"]{display:flex;flex-direction:column}
+.slide[data-index="8"] .grid.image-split>[data-morph="ultraair"] .placeholder{height:185px!important;min-height:185px!important;max-height:185px;flex:none;padding:14px}
+.slide[data-index="8"] .grid.image-split>[data-morph="ultraair"] .placeholder-icon{font-size:43px;margin-bottom:8px}
+.slide[data-index="8"] .grid.image-split>[data-morph="ultraair"] .placeholder strong{font-size:21px}
+.slide[data-index="8"] .grid.image-split>[data-morph="ultraair"] .placeholder span{font-size:16px}
+.slide[data-index="8"] .grid.image-split>[data-morph="ultraair"] h3{margin:12px 0 6px}
+.slide[data-index="8"] .grid.image-split>[data-morph="ultraair"] p{font-size:19px;line-height:1.35}
+.slide[data-index="8"] .grid.image-split>[data-morph="ultraair"] .small{font-size:15px;line-height:1.3;margin-top:7px!important}
+.slide[data-index="8"] .grid.two[style*="height:185px"]{height:132px!important;flex:none;gap:16px}
+.slide[data-index="8"] .mini-card{padding:17px 22px;min-height:0}
+.slide[data-index="8"] .mini-card h3{font-size:21px;margin-bottom:5px}
+.slide[data-index="8"] .mini-card p{font-size:17px;line-height:1.32}
+.slide[data-index="8"] .callout{flex:none;padding:18px 26px;font-size:21px;line-height:1.35}
+
+/* 작은 화면에서도 내부 텍스트가 카드 경계를 침범하지 않도록 */
+.slide[data-index="3"] .card,
+.slide[data-index="4"] .card,
+.slide[data-index="7"] .card,
+.slide[data-index="8"] .card{overflow:hidden}
