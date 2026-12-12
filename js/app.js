@@ -44,18 +44,27 @@
   };
 
   function collect(root){
-    const nodes=[...root.querySelectorAll("[data-morph]")];
-    const seen=new Set();
-    return nodes.filter(el=>{
-      const key=el.dataset.morph;
-      if(!key||key==="key"||seen.has(key))return false;
-      seen.add(key);
-      // 중첩된 morph 노드는 부모와 동시에 이동시키지 않는다.
+    const candidates=[...root.querySelectorAll("[data-morph], .slide-heading")];
+    return candidates.filter(el=>{
       const hasNamedChild=[...el.querySelectorAll("[data-morph]")].some(child=>child.dataset.morph&&child.dataset.morph!=="key");
       if(hasNamedChild)return false;
+      let parent=el.parentElement;
+      while(parent&&parent!==root){
+        if(parent.hasAttribute("data-morph")&&parent.dataset.morph!=="key"){
+          const parentHasNamedChild=[...parent.querySelectorAll("[data-morph]")].some(child=>child.dataset.morph&&child.dataset.morph!=="key");
+          if(!parentHasNamedChild)return false;
+        }
+        parent=parent.parentElement;
+      }
       return true;
-    }).map(el=>({key:el.dataset.morph,el,rect:el.getBoundingClientRect(),style:getComputedStyle(el)}));
+    }).map((el,index)=>{
+      const rawKey=el.dataset.morph||"";
+      const key=el.classList.contains("slide-heading")?"__heading":
+        rawKey==="key"?"__decor-"+index:rawKey;
+      return {key,el,rect:el.getBoundingClientRect(),style:getComputedStyle(el)};
+    });
   }
+
   function stageRect(rect,scale,base){
     return {left:(rect.left-base.left)/scale,top:(rect.top-base.top)/scale,width:rect.width/scale,height:rect.height/scale};
   }
