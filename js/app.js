@@ -256,6 +256,8 @@
     if (oldSlide) {
       oldSlide.querySelectorAll(":scope > *").forEach(el => {
         if (el.matches("[data-morph]")) return;
+        // 카드 외곽 이동 중에는 부모 grid의 opacity 전환이 카드까지 숨기지 않도록 한다.
+        if ([...targetedCards.oldCards].some(card => el.contains(card))) return;
         const anim=el.animate(
           [{opacity:1,transform:"translateY(0)"},{opacity:0,transform:`translateY(${-direction*10}px)`}],
           {duration:Math.round(DURATION*.58),easing:"ease-in",fill:"forwards"}
@@ -270,6 +272,8 @@
     }
     newSlide.querySelectorAll(":scope > *").forEach(el => {
       if (el.matches("[data-morph]")) return;
+      // 도착 카드가 들어 있는 부모 grid도 투명도 전환에서 제외해 외곽을 끊김 없이 보인다.
+      if ([...targetedCards.newCards].some(card => el.contains(card))) return;
       el.animate(
         [{opacity:0,transform:`translateY(${direction*12}px)`},{opacity:1,transform:"translateY(0)"}],
         {duration:Math.round(DURATION*.72),delay:50,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"}
