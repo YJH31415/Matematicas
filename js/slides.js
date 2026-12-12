@@ -19,7 +19,7 @@ window.SLIDES = [
       </ul>
       <div class="callout" style="margin-top:24px" data-morph="key">망원경의 크기만으로는 대기에서 발생하는 빛의 왜곡을 해결할 수 없다.</div>
     </article>
-    <div class="placeholder" data-morph="image-area"><div class="placeholder-icon">✧</div><strong>지구 대기 및 별빛 왜곡 이미지</strong><span>이미지 삽입 예정 영역<br>권장 비율 4:3 또는 16:9</span></div>
+    <figure class="placeholder atmosphere-figure" data-morph="image-area"><img src="assets/atmosphere.webp" alt="별빛이 지구 대기를 통과하며 난류로 인해 경로가 흔들리는 모습"><figcaption>대기 난류로 별빛의 경로와 파면이 불규칙하게 변한다.</figcaption></figure>
   </div>`},
 {title:"적응 광학이란?",kicker:"02 · 해결 기술",html:`
   <div class="card pink" data-morph="definition"><div class="number">ADAPTIVE OPTICS · AO</div><p class="lead">빛의 왜곡을 실시간으로 측정하고 광학 장치를 조절하여 보정하는 기술</p></div>
