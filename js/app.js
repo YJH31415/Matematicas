@@ -77,91 +77,70 @@
     return map;
   }
 
-  // 5↔6페이지에서 카드 외곽만 새 슬라이드 내부의 별도 하위 레이어로 이동시킨다.
-  // 부모 grid의 페이드와 무관하게 외곽이 계속 보이고, 새 카드 콘텐츠는 그 위에 렌더링된다.
+  // 5↔6페이지: 실제 목적지 카드 내부의 배경 표면만 실측 크기로 이동·변형한다.
+  // 별도의 카드 복제본을 만들지 않으며, 카드 안의 텍스트·이미지·행렬은 건드리지 않는다.
   function animateTargetCardShells(oldSlide, newSlide, oldIndex, target, activeList) {
     if (!oldSlide || !((oldIndex === 4 && target === 5) || (oldIndex === 5 && target === 4))) {
       return { oldCards: new Set(), newCards: new Set(), cleanup() {} };
     }
-
-    const forward = oldIndex === 4;
-    const pairs = forward
+    const pairs = oldIndex === 4
       ? [["sensor", "vector"], ["mirror", "matrix"], ["computer", "output"]]
       : [["vector", "sensor"], ["matrix", "mirror"], ["output", "computer"]];
     const oldCards = new Set();
     const newCards = new Set();
-    const shells = [];
-    const targetStyles = [];
-    const contentLayers = [];
+    const targetStates = [];
     const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-    const stageRect = stage.getBoundingClientRect();
-
     oldSlide.style.zIndex = "0";
     newSlide.style.zIndex = "2";
-
-    // 새 슬라이드의 일반 콘텐츠를 shell보다 위에 둔다.
-    Array.from(newSlide.children).forEach(el => {
-      contentLayers.push({
-        el,
-        position: el.style.position,
-        zIndex: el.style.zIndex
-      });
-      el.style.position = "relative";
-      el.style.zIndex = "2";
-    });
 
     pairs.forEach(([fromKey, toKey]) => {
       const from = oldSlide.querySelector('[data-morph="' + fromKey + '"]');
       const to = newSlide.querySelector('[data-morph="' + toKey + '"]');
       if (!from || !to) return;
 
+      // 실제 렌더링된 두 카드의 좌표와 너비·높이를 측정한다.
       const a = from.getBoundingClientRect();
       const b = to.getBoundingClientRect();
       const fromStyle = getComputedStyle(from);
       const toStyle = getComputedStyle(to);
       const start = {
-        left: (a.left - stageRect.left) / scale,
-        top: (a.top - stageRect.top) / scale,
+        left: (a.left - b.left) / scale,
+        top: (a.top - b.top) / scale,
         width: a.width / scale,
         height: a.height / scale
       };
-      const end = {
-        left: (b.left - stageRect.left) / scale,
-        top: (b.top - stageRect.top) / scale,
-        width: b.width / scale,
-        height: b.height / scale
-      };
+      const finish = { left: 0, top: 0, width: b.width / scale, height: b.height / scale };
 
-      const shell = document.createElement("div");
-      shell.setAttribute("aria-hidden", "true");
-      Object.assign(shell.style, {
-        position: "absolute",
-        boxSizing: "border-box",
-        pointerEvents: "none",
-        zIndex: "1",
-        margin: "0",
-        left: start.left + "px",
-        top: start.top + "px",
-        width: start.width + "px",
-        height: start.height + "px",
+      // 임시 복제 카드를 만들지 않고, 실제 목적지 카드의 배경 표면을 이동시킨다.
+      const surface = document.createElement("div");
+      surface.setAttribute("aria-hidden", "true");
+      Object.assign(surface.style, {
+        position: "absolute", boxSizing: "border-box", pointerEvents: "none",
+        zIndex: "0", margin: "0",
+        left: start.left + "px", top: start.top + "px",
+        width: start.width + "px", height: start.height + "px",
         backgroundColor: fromStyle.backgroundColor,
         backgroundImage: fromStyle.backgroundImage,
         border: fromStyle.borderTopWidth + " " + fromStyle.borderTopStyle + " " + fromStyle.borderTopColor,
-        borderRadius: fromStyle.borderRadius,
-        boxShadow: fromStyle.boxShadow,
-        opacity: fromStyle.opacity
+        borderRadius: fromStyle.borderRadius, boxShadow: fromStyle.boxShadow
       });
-      newSlide.appendChild(shell);
-      shells.push(shell);
-
-      targetStyles.push({
-        to,
-        background: to.style.background,
-        borderColor: to.style.borderColor,
-        boxShadow: to.style.boxShadow
+      const childStates = Array.from(to.children).map(el => ({
+        el, position: el.style.position, zIndex: el.style.zIndex
+      }));
+      targetStates.push({
+        to, surface, position: to.style.position,
+        background: to.style.background, borderColor: to.style.borderColor,
+        boxShadow: to.style.boxShadow, childStates
       });
 
-      // 카드 배경만 투명화한다. 글자·그림·행렬 DOM과 애니메이션은 유지한다.
+      if (getComputedStyle(to).position === "static") to.style.position = "relative";
+      to.insertBefore(surface, to.firstChild);
+      childStates.forEach(({el}) => {
+        el.style.position = "relative";
+        el.style.zIndex = "1";
+      });
+
+      // 원본 카드의 배경만 숨긴다. 카드 내부 콘텐츠와 그 애니메이션은 유지한다.
       from.style.background = "transparent";
       from.style.borderColor = "transparent";
       from.style.boxShadow = "none";
@@ -169,36 +148,24 @@
       to.style.borderColor = "transparent";
       to.style.boxShadow = "none";
 
-      const animation = shell.animate([
+      const animation = surface.animate([
         {
-          left: start.left + "px",
-          top: start.top + "px",
-          width: start.width + "px",
-          height: start.height + "px",
+          left: start.left + "px", top: start.top + "px",
+          width: start.width + "px", height: start.height + "px",
           backgroundColor: fromStyle.backgroundColor,
           backgroundImage: fromStyle.backgroundImage,
           borderColor: fromStyle.borderTopColor,
-          borderRadius: fromStyle.borderRadius,
-          boxShadow: fromStyle.boxShadow,
-          opacity: fromStyle.opacity
+          borderRadius: fromStyle.borderRadius, boxShadow: fromStyle.boxShadow
         },
         {
-          left: end.left + "px",
-          top: end.top + "px",
-          width: end.width + "px",
-          height: end.height + "px",
+          left: finish.left + "px", top: finish.top + "px",
+          width: finish.width + "px", height: finish.height + "px",
           backgroundColor: toStyle.backgroundColor,
           backgroundImage: toStyle.backgroundImage,
           borderColor: toStyle.borderTopColor,
-          borderRadius: toStyle.borderRadius,
-          boxShadow: toStyle.boxShadow,
-          opacity: toStyle.opacity
+          borderRadius: toStyle.borderRadius, boxShadow: toStyle.boxShadow
         }
-      ], {
-        duration: DURATION,
-        easing: "cubic-bezier(.22,1,.36,1)",
-        fill: "both"
-      });
+      ], { duration: DURATION, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" });
 
       activeList.push(animation);
       oldCards.add(from);
@@ -206,18 +173,18 @@
     });
 
     return {
-      oldCards,
-      newCards,
+      oldCards, newCards,
       cleanup() {
-        shells.forEach(shell => shell.remove());
-        targetStyles.forEach(({to, background, borderColor, boxShadow}) => {
+        targetStates.forEach(({to, surface, position, background, borderColor, boxShadow, childStates}) => {
+          surface.remove();
+          to.style.position = position;
           to.style.background = background;
           to.style.borderColor = borderColor;
           to.style.boxShadow = boxShadow;
-        });
-        contentLayers.forEach(({el, position, zIndex}) => {
-          el.style.position = position;
-          el.style.zIndex = zIndex;
+          childStates.forEach(({el, position: childPosition, zIndex}) => {
+            el.style.position = childPosition;
+            el.style.zIndex = zIndex;
+          });
         });
         newSlide.style.zIndex = "";
       }
