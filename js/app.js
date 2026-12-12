@@ -109,9 +109,8 @@
       const sx = a.width / Math.max(1, b.width);
       const sy = a.height / Math.max(1, b.height);
 
-      // 이전 카드가 동시에 보이지 않게 하되, 새 카드의 콘텐츠는 그대로 유지한다.
-      from.style.visibility = "hidden";
-
+      // 시작 프레임에서는 출발 카드와 도착 카드를 같은 위치·크기로 겹쳐 둔다.
+      // 두 카드의 불투명도를 교차 조정해 전환 중 빈 프레임이 생기지 않게 한다.
       const animation = to.animate([
         {
           transformOrigin: "top left",
@@ -119,7 +118,18 @@
           backgroundColor: fromStyle.backgroundColor,
           borderColor: fromStyle.borderColor,
           borderRadius: fromStyle.borderRadius,
-          boxShadow: fromStyle.boxShadow
+          boxShadow: fromStyle.boxShadow,
+          opacity: 0
+        },
+        {
+          offset: 0.12,
+          transformOrigin: "top left",
+          transform: "translate(" + (dx * 0.88) + "px," + (dy * 0.88) + "px) scale(" + (1 + (sx - 1) * 0.88) + "," + (1 + (sy - 1) * 0.88) + ")",
+          backgroundColor: fromStyle.backgroundColor,
+          borderColor: fromStyle.borderColor,
+          borderRadius: fromStyle.borderRadius,
+          boxShadow: fromStyle.boxShadow,
+          opacity: 1
         },
         {
           transformOrigin: "top left",
@@ -127,7 +137,8 @@
           backgroundColor: toStyle.backgroundColor,
           borderColor: toStyle.borderColor,
           borderRadius: toStyle.borderRadius,
-          boxShadow: toStyle.boxShadow
+          boxShadow: toStyle.boxShadow,
+          opacity: 1
         }
       ], {
         duration: DURATION,
@@ -135,9 +146,20 @@
         fill: "both"
       });
 
-      // 완료 시 애니메이션 효과를 해제해 목적지 카드의 원래 레이아웃으로 복귀시킨다.
+      // 출발 카드도 처음에 겹쳐 표시한 뒤 짧게 사라지게 한다.
+      // 새 카드가 이미 같은 모양으로 나타나므로 두 카드 사이에 공백이 생기지 않는다.
+      const sourceFade = from.animate([
+        { opacity: 1 },
+        { opacity: 0 }
+      ], {
+        duration: Math.max(90, Math.round(DURATION * 0.12)),
+        easing: "linear",
+        fill: "forwards"
+      });
+
+      // 목적지 카드의 애니메이션 종료 후 원래 레이아웃으로 복귀시킨다.
       animation.onfinish = () => animation.cancel();
-      activeList.push(animation);
+      activeList.push(animation, sourceFade);
       oldCards.add(from);
       newCards.add(to);
     });
