@@ -196,20 +196,22 @@
       if(relation.type==="merge"){
         destinations.forEach(destination=>{
           sources.forEach(source=>animateGhost(source,destination,stageRect,scale));
-          destination.el.animate([{opacity:0},{opacity:1}],{
+          const reveal=destination.el.animate([{opacity:0},{opacity:1}],{
             duration:Math.round(DURATION*.72),delay:Math.round(DURATION*.24),
             easing:"ease-out",fill:"both"
           });
+          activeAnimations.push(reveal);
         });
       } else if(relation.type==="split"){
         sources.forEach(source=>{
           destinations.forEach(destination=>animateGhost(source,destination,stageRect,scale));
         });
         destinations.forEach(destination=>{
-          destination.el.animate([{opacity:0},{opacity:1}],{
+          const reveal=destination.el.animate([{opacity:0},{opacity:1}],{
             duration:Math.round(DURATION*.7),delay:Math.round(DURATION*.22),
             easing:"ease-out",fill:"both"
           });
+          activeAnimations.push(reveal);
         });
       }
     });
