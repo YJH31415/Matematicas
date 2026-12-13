@@ -181,6 +181,13 @@
     }
     newSlide.querySelectorAll(":scope > *").forEach(el => {
       if (el.matches("[data-morph]")) return;
+
+      // 5↔6페이지에서는 연결 카드의 부모 그리드가 별도 이동하지 않도록 한다.
+      if (
+        (target === 4 || target === 5) &&
+        el.querySelector('[data-morph="sensor"], [data-morph="mirror"], [data-morph="computer"], [data-morph="vector"], [data-morph="matrix"], [data-morph="output"]')
+      ) return;
+
       el.animate(
         [{opacity:0,transform:`translateY(${direction*12}px)`},{opacity:1,transform:"translateY(0)"}],
         {duration:Math.round(DURATION*.72),delay:50,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"}
