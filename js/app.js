@@ -167,6 +167,13 @@
     if (oldSlide) {
       oldSlide.querySelectorAll(":scope > *").forEach(el => {
         if (el.matches("[data-morph]")) return;
+
+        // 5↔6페이지에서는 출발 카드의 부모 그리드도 별도 이동하지 않도록 한다.
+        if (
+          (oldIndex === 4 || oldIndex === 5) &&
+          el.querySelector('[data-morph="sensor"], [data-morph="mirror"], [data-morph="computer"], [data-morph="vector"], [data-morph="matrix"], [data-morph="output"]')
+        ) return;
+
         const anim=el.animate(
           [{opacity:1,transform:"translateY(0)"},{opacity:0,transform:`translateY(${-direction*10}px)`}],
           {duration:Math.round(DURATION*.58),easing:"ease-in",fill:"forwards"}
