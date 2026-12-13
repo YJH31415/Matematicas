@@ -45,6 +45,12 @@
     ];
     morphSelectors.forEach(selector => {
       section.querySelectorAll(selector).forEach((el, index) => {
+        // 연결 카드 내부는 부모 카드의 변형을 그대로 따라가므로 독립 키를 만들지 않는다.
+        const linkedCard = el.closest(
+          '[data-morph="sensor"], [data-morph="mirror"], [data-morph="computer"], ' +
+          '[data-morph="vector"], [data-morph="matrix"], [data-morph="output"]'
+        );
+        if (linkedCard && linkedCard !== el) return;
         if (!el.hasAttribute("data-morph")) el.dataset.morph = "auto:" + selector + ":" + index;
       });
     });
