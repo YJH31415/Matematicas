@@ -110,7 +110,6 @@
     newSlide.style.visibility = "hidden";
     layer.appendChild(newSlide);
     const newRects = rectMap(newSlide, target);
-    newSlide.style.visibility = "visible";
 
     // 5↔6페이지의 출발 카드를 숨겨 새 카드와 중복 렌더링되지 않게 한다.
     if ((oldIndex === 4 && target === 5) || (oldIndex === 5 && target === 4)) {
@@ -191,6 +190,11 @@
       if (matchedNew.has(el)) return;
       el.animate([{opacity:0,transform:`translateY(${direction*14}px) scale(.97)`},{opacity:1,transform:"translateY(0) scale(1)"}],
         {duration:Math.round(DURATION*.7),delay:60,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"});
+    });
+
+    // 애니메이션을 모두 등록한 뒤 다음 페인트 직전에 새 슬라이드를 노출해 첫 프레임 점프를 막는다.
+    requestAnimationFrame(() => {
+      if (newSlide.isConnected) newSlide.style.visibility = "visible";
     });
 
     window.setTimeout(() => {
