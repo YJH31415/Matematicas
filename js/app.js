@@ -48,6 +48,19 @@
         if (!el.hasAttribute("data-morph")) el.dataset.morph = "auto:" + selector + ":" + index;
       });
     });
+
+    // 5·6페이지의 연결 카드는 카드 전체만 모핑한다.
+    // 내부 제목·숫자·태그·행렬 등에 부여된 자동 키를 제거해
+    // 부모 카드와 자식 콘텐츠가 서로 다른 애니메이션을 받지 않게 한다.
+    if (index === 4 || index === 5) {
+      const linkedCards = index === 4
+        ? ['[data-morph="sensor"]', '[data-morph="mirror"]', '[data-morph="computer"]']
+        : ['[data-morph="vector"]', '[data-morph="matrix"]', '[data-morph="output"]'];
+      linkedCards.forEach(selector => {
+        const card = section.querySelector(selector);
+        if (card) card.querySelectorAll("[data-morph]").forEach(child => child.removeAttribute("data-morph"));
+      });
+    }
     return section;
   }
 
